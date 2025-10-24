@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { mollieClient } from "@/lib/mollie-client";
+import { mollieClient } from "@/lib/mollie-fetch-client";
 
 export async function POST(request: NextRequest) {
   try {
