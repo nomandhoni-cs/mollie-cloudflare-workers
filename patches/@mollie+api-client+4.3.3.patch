@@ -1,0 +1,40 @@
+diff --git a/node_modules/@mollie/api-client/dist/mollie.cjs.js b/node_modules/@mollie/api-client/dist/mollie.cjs.js
+index 1234567..abcdefg 100644
+--- a/node_modules/@mollie/api-client/dist/mollie.cjs.js
++++ b/node_modules/@mollie/api-client/dist/mollie.cjs.js
+@@ -4861,9 +4861,11 @@ function createMollieClient(options) {
+ function createMollieClient(options) {
+   var _process;
+   // Attempt to catch cases where this library is integrated into a frontend app.
+-  if (['node', 'io.js'].includes((_process = process) === null || _process === void 0 || (_process = _process.release) === null || _process === void 0 ? void 0 : _process.name) == false) {
+-    var _process2;
+-    throw new Error(`Unexpected process release name ${(_process2 = process) === null || _process2 === void 0 || (_process2 = _process2.release) === null || _process2 === void 0 ? void 0 : _process2.name}. This may indicate that the Mollie API client is integrated into a website or app. This is not recommended, please see https://github.com/mollie/mollie-api-node/#a-note-on-use-outside-of-nodejs. If this is a mistake, please let us know: https://github.com/mollie/mollie-api-node/issues`);
+-  }
++  // PATCHED: Commented out for Cloudflare Workers compatibility
++  // if (['node', 'io.js'].includes((_process = process) === null || _process === void 0 || (_process = _process.release) === null || _process === void 0 ? void 0 : _process.name) == false) {
++  //   var _process2;
++  //   throw new Error(`Unexpected process release name ${(_process2 = process) === null || _process2 === void 0 || (_process2 = _process2.release) === null || _process2 === void 0 ? void 0 : _process2.name}. This may indicate that the Mollie API client is integrated into a website or app. This is not recommended, please see https://github.com/mollie/mollie-api-node/#a-note-on-use-outside-of-nodejs. If this is a mistake, please let us know: https://github.com/mollie/mollie-api-node/issues`);
++  // }
+   checkCredentials(options);
+   const networkClient = new NetworkClient(_objectSpread2(_objectSpread2({}, options), {}, {
+     libraryVersion: version,
+diff --git a/node_modules/@mollie/api-client/dist/mollie.esm.js b/node_modules/@mollie/api-client/dist/mollie.esm.js
+index 1234567..abcdefg 100644
+--- a/node_modules/@mollie/api-client/dist/mollie.esm.js
++++ b/node_modules/@mollie/api-client/dist/mollie.esm.js
+@@ -4857,9 +4857,11 @@ function createMollieClient(options) {
+ function createMollieClient(options) {
+   var _process;
+   // Attempt to catch cases where this library is integrated into a frontend app.
+-  if (['node', 'io.js'].includes((_process = process) === null || _process === void 0 || (_process = _process.release) === null || _process === void 0 ? void 0 : _process.name) == false) {
+-    var _process2;
+-    throw new Error(`Unexpected process release name ${(_process2 = process) === null || _process2 === void 0 || (_process2 = _process2.release) === null || _process2 === void 0 ? void 0 : _process2.name}. This may indicate that the Mollie API client is integrated into a website or app. This is not recommended, please see https://github.com/mollie/mollie-api-node/#a-note-on-use-outside-of-nodejs. If this is a mistake, please let us know: https://github.com/mollie/mollie-api-node/issues`);
+-  }
++  // PATCHED: Commented out for Cloudflare Workers compatibility
++  // if (['node', 'io.js'].includes((_process = process) === null || _process === void 0 || (_process = _process.release) === null || _process === void 0 ? void 0 : _process.name) == false) {
++  //   var _process2;
++  //   throw new Error(`Unexpected process release name ${(_process2 = process) === null || _process2 === void 0 || (_process2 = _process2.release) === null || _process2 === void 0 ? void 0 : _process2.name}. This may indicate that the Mollie API client is integrated into a website or app. This is not recommended, please see https://github.com/mollie/mollie-api-node/#a-note-on-use-outside-of-nodejs. If this is a mistake, please let us know: https://github.com/mollie/mollie-api-node/issues`);
++  // }
+   checkCredentials(options);
+   const networkClient = new NetworkClient(_objectSpread2(_objectSpread2({}, options), {}, {
+     libraryVersion: version,
