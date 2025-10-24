@@ -2,6 +2,14 @@
 import Image from "next/image";
 import { ShoppingCart } from "lucide-react";
 
+// Payment response interface
+interface PaymentResponse {
+  paymentId: string;
+  checkoutUrl: string;
+  status: string;
+  error?: string;
+}
+
 // Dummy products data
 const products = [
   {
@@ -60,13 +68,13 @@ export default function Home() {
         }),
       });
 
-      const payment = await response.json();
+      const payment = await response.json() as PaymentResponse;
 
       if (payment.checkoutUrl) {
         // Redirect to Mollie checkout
         window.location.href = payment.checkoutUrl;
       } else {
-        alert("Error creating payment");
+        alert(payment.error || "Error creating payment");
       }
     } catch (error) {
       console.error("Payment error:", error);
