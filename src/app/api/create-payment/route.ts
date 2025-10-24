@@ -1,9 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import createMollieClient from "@mollie/api-client";
-
-const mollieClient = createMollieClient({
-    apiKey: process.env.MOLLIE_API_KEY || "test_BrRb7HzjAUPdzjNFte49U7j9aJKzE3",
-});
+import { mollieClient } from "@/lib/mollie-client";
 
 interface PaymentRequest {
     amount: {
