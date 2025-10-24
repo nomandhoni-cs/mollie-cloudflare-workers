@@ -5,10 +5,23 @@ const mollieClient = createMollieClient({
     apiKey: process.env.MOLLIE_API_KEY || "test_BrRb7HzjAUPdzjNFte49U7j9aJKzE3",
 });
 
+interface PaymentRequest {
+    amount: {
+        value: string;
+        currency: string;
+    };
+    description: string;
+    metadata?: Record<string, any>;
+}
+
 export async function POST(request: NextRequest) {
     try {
-        const body = await request.json();
+        const body = await request.json() as PaymentRequest;
         const { amount, description, metadata } = body;
+
+        // Get the base URL from the request
+        const url = new URL(request.url);
+        const baseUrl = `${url.protocol}//${url.host}`;
 
         const payment = await mollieClient.payments.create({
             amount: {
@@ -16,7 +29,7 @@ export async function POST(request: NextRequest) {
                 currency: amount.currency,
             },
             description: description,
-            redirectUrl: `${process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000"}/payment/success`,
+            redirectUrl: `${baseUrl}/payment/success`,
             webhookUrl: "https://purple-crabs-sit.loca.lt/api/v1/payments/webhook",
             metadata: metadata,
         });
